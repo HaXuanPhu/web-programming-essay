@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỹ Năng | Hà Xuân Phú - 231A290042</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        body { 
+            background: #f8f9fa; 
+            color: #333; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        .container { 
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 100px;
+            padding: 20px;
+            width: 100%; 
+        }
+
+        h1 { margin-bottom: 25px; color: #2c3e50; text-transform: uppercase; font-size: 1.6rem; text-align: center; }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 800px; 
+        }
+
+        .skill-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 5px solid #3498db;
+            text-align: left;
+            transition: 0.3s;
+        }
+        .skill-item:hover { transform: translateY(-5px); }
+
+        .skill-item h3 { color: #2c3e50; margin-bottom: 8px; font-size: 1.1rem; }
+        .skill-item p { font-size: 0.9rem; color: #555; line-height: 1.5; }
+
+        .btn-box { margin-top: 30px; }
+        
+        /* FIX NÚT KHÔNG GẠCH CHÂN */
+        .btn { text-decoration: none !important; display: inline-block; }
+        
+        /* FOOTER ĐỀU TĂM TẮP */
+        footer {
+            background-color: #34495e !important; 
+            padding: 15px 0;
+            text-align: center;
+            border-top: 2px solid #3498db; 
+            color: #ffffff !important; 
+            font-size: 0.65rem;
+            margin-top: auto;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            opacity: 0.9;
+            width: 100%;
+        }
+
+        @media (max-width: 350px) {
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">TRANG CHỦ</a>
+            <a href="kynang.html">KỸ NĂNG</a>
+            <a href="duan.html">DỰ ÁN</a>
+            <a href="lienhe.html">LIÊN HỆ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Năng Lực Chuyên Môn</h1>
+        
+        <div class="skills-grid">
+            <div class="skill-item">
+                <h3>💻 Web Development</h3>
+                <p>Thiết kế giao diện chuẩn Responsive bằng HTML5/CSS3. Tối ưu hiển thị đa thiết bị.</p>
+            </div>
+
+            <div class="skill-item">
+                <h3>🧠 Logic Programming</h3>
+                <p>Vận dụng JavaScript để xử lý tương tác và xây dựng luồng hoạt động ứng dụng.</p>
+            </div>
+
+            <div class="skill-item">
+                <h3>🗣️ Technical English</h3>
+                <p>Đọc hiểu tài liệu kỹ thuật chuyên ngành CNTT để cập nhật kiến thức mới.</p>
+            </div>
+
+            <div class="skill-item">
+                <h3>🚀 Modern Tools</h3>
+                <p>Thành thạo Notepad++, DevTools và GitHub để triển khai mã nguồn hiệu quả.</p>
+            </div>
+        </div>
+
+        <div class="btn-box">
+            <a href="index.html" class="btn">VỀ TRANG CHỦ</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>WEB PROGRAMMING PROJECT • 2026</p>
+    </footer>
+
+</body>
+</html>

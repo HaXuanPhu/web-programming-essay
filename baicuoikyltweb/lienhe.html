@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ | Hà Xuân Phú - 231A290042</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        body { 
+            background: #f8f9fa; 
+            color: #333; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        .container { 
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 100px; 
+            padding: 20px;
+            width: 100%;
+        }
+
+        h1 { margin-bottom: 25px; color: #2c3e50; font-size: 1.8rem; text-transform: uppercase; text-align: center; }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 450px;
+            border-top: 6px solid #3498db;
+            transition: 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .contact-card p {
+            margin: 15px 0;
+            font-size: 1rem;
+            color: #444;
+            border-bottom: 1px solid #f8f9fa;
+            padding-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .contact-card strong {
+            color: #2c3e50;
+            min-width: 100px;
+        }
+
+        .icon { margin-right: 12px; font-size: 1.2rem; }
+
+        .btn-box { margin-top: 35px; text-align: center; }
+
+      
+        .btn { text-decoration: none !important; display: inline-block; }
+
+        
+        footer {
+            background-color: #34495e !important; 
+            padding: 15px 0;
+            text-align: center;
+            border-top: 2px solid #3498db; 
+            color: #ffffff !important; 
+            font-size: 0.65rem;
+            margin-top: auto; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            opacity: 0.9;
+            width: 100%;
+        }
+
+        @media (max-width: 380px) {
+            .contact-card { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">TRANG CHỦ</a>
+            <a href="kynang.html">KỸ NĂNG</a>
+            <a href="duan.html">DỰ ÁN</a>
+            <a href="lienhe.html">LIÊN HỆ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>THÔNG TIN LIÊN HỆ</h1>
+        
+        <div class="contact-card">
+            <p><span class="icon">👤</span> <strong>Họ và tên:</strong> Hà Xuân Phú</p>
+            <p><span class="icon">🆔</span> <strong>MSSV:</strong> 231A290042</p>
+            <p><span class="icon">📞</span> <strong>Điện thoại:</strong> 0939097188</p>
+            <p><span class="icon">📧</span> <strong>Email:</strong> haxuanphubc96@gmail.com</p>
+            <p><span class="icon">🏫</span> <strong>Trường:</strong> Đại học Văn Hiến</p>
+        </div>
+
+        <div class="btn-box">
+            <a href="index.html" class="btn">VỀ TRANG CHỦ</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>WEB PROGRAMMING PROJECT • 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

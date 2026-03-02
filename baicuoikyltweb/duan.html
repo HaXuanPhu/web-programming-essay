@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự Án | Hà Xuân Phú - 231A290042</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        body { 
+            background: #f8f9fa; 
+            color: #333; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        .container { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            margin-top: 100px;
+            padding: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 { margin-bottom: 30px; font-size: 24px; color: #2c3e50; text-transform: uppercase; }
+
+        .du-an-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; 
+            gap: 20px;
+            width: 100%;
+        }
+
+        .o-du-an {
+            background: #fff;
+            width: 280px; 
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid #3498db;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .o-du-an:hover { transform: translateY(-5px); }
+        .o-du-an h3 { font-size: 18px; margin-bottom: 10px; color: #2c3e50; }
+        .o-du-an p { font-size: 14px; color: #555; margin-bottom: 15px; flex-grow: 1; }
+
+        
+        .nut-xem {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #3498db;
+            color: #fff;
+            text-decoration: none !important;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .nut-xem:hover { background: #2980b9; }
+
+       
+        .btn { text-decoration: none !important; display: inline-block; }
+        
+        .btn-home { margin-top: 40px; }
+
+      
+        footer {
+            background-color: #34495e !important; 
+            padding: 15px 0;
+            text-align: center;
+            border-top: 2px solid #3498db; 
+            color: #ffffff !important; 
+            font-size: 0.65rem;
+            margin-top: auto;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            opacity: 0.9;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">TRANG CHỦ</a>
+            <a href="kynang.html">KỸ NĂNG</a>
+            <a href="duan.html">DỰ ÁN</a>
+            <a href="lienhe.html">LIÊN HỆ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>DỰ ÁN TIÊU BIỂU</h1>
+        
+        <div class="du-an-list">
+            <div class="o-du-an">
+                <h3>Website Bán Hàng</h3>
+                <p>Hệ thống đặt bánh Online với giỏ hàng và tính tiền tự động bằng JavaScript.</p>
+                <a href="web-ban-hang.html" class="nut-xem">XEM DEMO</a>
+            </div>
+
+            <div class="o-du-an">
+                <h3>Trang Landing Page</h3>
+                <p>Giới thiệu sản phẩm cao cấp, tối ưu hóa hiển thị mượt mà trên di động.</p>
+                <a href="landing-page.html" class="nut-xem">XEM DEMO</a>
+            </div>
+
+            <div class="o-du-an">
+                <h3>Portfolio Cá Nhân</h3>
+                <p>Trang hồ sơ năng lực kết nối toàn bộ các dự án lại thành một hệ thống.</p>
+                <a href="index.html" class="nut-xem">XEM DEMO</a>
+            </div>
+        </div>
+
+        <div class="btn-home">
+            <a href="index.html" class="btn">VỀ TRANG CHỦ</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>WEB PROGRAMMING PROJECT • 2026</p>
+    </footer>
+
+</body>
+</html>

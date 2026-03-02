@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phú Bakery | 231A290042</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        
+        body { background: #faf7f2; color: #5d4037; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        header { background: #fff; padding: 15px; text-align: center; border-bottom: 1px solid #e0d5c1; position: sticky; top: 0; z-index: 1000; }
+        header h1 { font-weight: 300; letter-spacing: 2px; color: #8d6e63; font-size: 1.2rem; }
+
+       
+        .wrapper { flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+       
+        .menu-side { flex: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; padding-bottom: 20px; }
+
+        .bakery-card { background: #fff; padding: 12px; border-radius: 15px; text-align: center; border: 1px solid #efebe9; transition: 0.3s; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+        .bakery-card:hover { transform: translateY(-5px); border-color: #8d6e63; }
+        .bakery-img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; background: #eee; }
+        .bakery-card h3 { font-size: 0.85rem; color: #6d4c41; margin-bottom: 5px; height: 40px; overflow: hidden; }
+        .price { color: #a1887f; font-size: 0.8rem; display: block; margin-bottom: 10px; }
+        .qty { width: 100%; text-align: center; border: 1px solid #d7ccc8; border-radius: 5px; padding: 6px; font-size: 0.9rem; outline: none; }
+
+        
+        .cart-side { flex: 1; background: #fff; padding: 20px; border-radius: 20px; display: flex; flex-direction: column; border: 1px solid #e0d5c1; min-width: 300px; height: fit-content; position: sticky; top: 80px; }
+        .cart-side h2 { font-weight: 500; font-size: 1rem; margin-bottom: 15px; text-align: center; color: #8d6e63; border-bottom: 1px dashed #d7ccc8; padding-bottom: 10px; }
+        #cart-content { max-height: 300px; overflow-y: auto; font-size: 0.85rem; margin-bottom: 15px; }
+        .cart-row { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #fdfaf5; }
+        .total-row { font-weight: bold; font-size: 1.1rem; color: #5d4037; text-align: right; padding-top: 15px; border-top: 1px solid #eee; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; backdrop-filter: blur(3px); padding: 20px; }
+        .modal-content { background: white; padding: 25px; border-radius: 25px; width: 100%; max-width: 400px; text-align: center; position: relative; animation: popIn 0.3s ease; }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; color: #aaa; }
+        .modal-img { width: 100%; height: 180px; object-fit: cover; border-radius: 20px; margin-bottom: 15px; }
+
+        .btn-pay { background: #8d6e63; color: white; padding: 12px; border: none; border-radius: 25px; width: 100%; margin-top: 10px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-pay:hover { background: #5d4037; }
+        .btn-back { display: block; text-align: center; margin-top: 15px; color: #bcaaa4; text-decoration: none; font-size: 0.75rem; }
+        footer { padding: 15px; text-align: center; font-size: 0.7rem; color: #bcaaa4; background: #fff; border-top: 1px solid #eee; margin-top: auto; }
+
+        /* RESPONSIVE CHO ĐIỆN THOẠI */
+        @media (max-width: 768px) {
+            .wrapper { flex-direction: column; padding: 10px; }
+            .menu-side { order: 1; grid-template-columns: repeat(2, 1fr); }
+            .cart-side { order: 2; position: static; width: 100%; margin-bottom: 20px; }
+            header h1 { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PHÚ BAKERY & COFFEE - CHILL VIBE</h1>
+    </header>
+
+    <main class="wrapper">
+        <div class="menu-side" id="menu-container"></div>
+
+        <div class="cart-side">
+            <h2>HÓA ĐƠN CỦA BẠN</h2>
+            <div id="cart-content">
+                <p style="text-align: center; color: #d7ccc8; margin-top: 20px;">Đang đợi Bạn chọn bánh...</p>
+            </div>
+            <div class="total-row">
+                TỔNG: <span id="total-price">0</span>đ
+            </div>
+
+            <button class="btn-pay" onclick="confirmOrder()">XÁC NHẬN ĐƠN HÀNG</button>
+            <a href="index.html" class="btn-back">QUAY LẠI TRANG CHỦ</a>
+        </div>
+    </main>
+
+    <div id="descModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeDesc()">&times;</span>
+            <img id="m-img" class="modal-img" src="">
+            <h2 id="m-name" style="color: #8d6e63;">Tên Bánh</h2>
+            <p id="m-desc" style="font-size: 0.9rem; color: #5d4037; margin: 15px 0; line-height: 1.5;">Thông tin giới thiệu bánh...</p>
+            <h3 id="m-price" style="color: #d84315;">0đ</h3>
+            <button class="btn-pay" onclick="closeDesc()">QUAY LẠI</button>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 - Hà Xuân Phú | MSSV: 231A290042
+    </footer>
+
+    <script>
+        const menu = [
+            { name: 'Macaron Pastel', price: 25000, img: 'https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=300', desc: 'Bánh Macaron trứ danh từ Pháp với lớp vỏ giòn tan và nhân kem béo ngậy tan chảy.' },
+            { name: 'Croissant Bơ', price: 35000, img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=300', desc: 'Bánh sừng bò ngàn lớp thơm nức mùi bơ cao cấp, vỏ bánh giòn rụm nướng vàng đều.' },
+            { name: 'Cupcake Vanilla', price: 45000, img: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=300', desc: 'Bánh bông lan nhỏ xinh phủ lớp kem tươi béo ngậy, trang trí dâu tây tươi mọng.' },
+            { name: 'Donut Choco', price: 20000, img: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=300', desc: 'Bánh vòng phủ lớp chocolate đen đậm đà và kẹo cốm nhiều màu sắc vui nhộn.' },
+            { name: 'Tiramisu Cacao', price: 55000, img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=300', desc: 'Sự kết hợp hoàn hảo giữa cà phê, rượu nhẹ và phô mai Mascarpone từ nước Ý.' },
+            { name: 'Strawberry Cake', price: 60000, img: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=300', desc: 'Bánh kem dâu tây cốt bông lan mềm mướt, là món quà ngọt ngào nhất cho mọi bữa tiệc.' },
+            { name: 'Muffin Việt Quất', price: 35000, img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300', desc: 'Bánh nướng thơm lừng với những quả việt quất tươi ngon hòa quyện bên trong.' },
+            { name: 'Tart Trứng HK', price: 28000, img: 'https://images.unsplash.com/photo-1597528662465-55ece5734101?w=300', desc: 'Lớp vỏ bánh tart giòn xốp bọc lấy nhân trứng sữa mềm mịn, nướng cháy cạnh thơm lừng.' },
+            { name: 'Cookie Hạnh Nhân', price: 30000, img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=300', desc: 'Bánh quy giòn tan đầy ắp hạnh nhân lát, món ăn nhẹ hoàn hảo cho các buổi trà chiều.' }
+        ];
+
+        const container = document.getElementById('menu-container');
+        menu.forEach((item, index) => {
+            container.innerHTML += `
+                <div class="bakery-card">
+                    <div onclick="openDesc(${index})">
+                        <img src="${item.img}" class="bakery-img">
+                        <h3>${item.name}</h3>
+                        <span class="price">${item.price.toLocaleString()}đ</span>
+                    </div>
+                    <input type="number" value="0" min="0" class="qty" id="qty-${index}" onchange="updateCart()">
+                </div>
+            `;
+        });
+
+        function openDesc(index) {
+            document.getElementById('m-img').src = menu[index].img;
+            document.getElementById('m-name').innerText = menu[index].name;
+            document.getElementById('m-desc').innerText = menu[index].desc;
+            document.getElementById('m-price').innerText = menu[index].price.toLocaleString() + "đ";
+            document.getElementById('descModal').style.display = 'flex';
+        }
+
+        function closeDesc() { document.getElementById('descModal').style.display = 'none'; }
+
+        function updateCart() {
+            const qtyInputs = document.querySelectorAll('.qty');
+            let cartHtml = '';
+            let total = 0;
+            qtyInputs.forEach((input, index) => {
+                let qty = parseInt(input.value);
+                if (qty > 0) {
+                    let sub = qty * menu[index].price;
+                    total += sub;
+                    cartHtml += `<div class="cart-row"><span>${menu[index].name} x${qty}</span><span>${sub.toLocaleString()}đ</span></div>`;
+                }
+            });
+            
+            document.getElementById('cart-content').innerHTML = cartHtml || '<p style="text-align: center; color: #d7ccc8; margin-top: 20px;">Đang đợi Bạn chọn bánh...</p>';
+            document.getElementById('total-price').innerText = total.toLocaleString();
+        }
+
+        function confirmOrder() {
+            let total = document.getElementById('total-price').innerText;
+            if (total === '0') {
+                alert('Giỏ hàng chưa có món nào hết Bạn ơi, chọn đại cái gì đi rồi mới tính tiền được chứ!');
+            } else {
+                alert('Đơn hàng ' + total + 'đ của Bạn đã được hệ thống ghi nhận thành công. Nhân viên sẽ liên hệ giao bánh sớm nhất!');
+                document.querySelectorAll('.qty').forEach(i => i.value = 0);
+                updateCart();
+            }
+        }
+    </script>
+</body>
+</html>
